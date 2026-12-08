@@ -39,6 +39,7 @@ phase             = phase name
 arrival_time      = arrival pick used in bulletin in format yyyy-mm-ddThh:mm:ss.sss
 msbaz             = measured backazimuth (from the data)
 mslo              = measured slowness in seconds per degree - so divide by 111.12 for s/km
+SNR               = Signal to Noise Ratio
 evID              = ISC event ID number
 arrID             = ISC arrival ID number
 stlat             = Station latitude
