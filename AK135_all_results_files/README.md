@@ -39,6 +39,33 @@ SPITS  94.67 348.6 P        2000-05-04T04:50:50.288  82.7  6.1  5.8    3976196  
 which has the measured sx in column 18, the measured sy in column 19,
 the AK135-predicted sx in column 21, and the AK135-predicted sy in column 22.  
 
+For the purpose of clarity, we repeat here what each of these terms correspond to:  
+```
+column 01: station name (e.g. LZDM)
+column 02: distance in degrees from the ISC origin location
+column 03: "true forward azimuth" from the ISC origin location to the station
+column 04: phase name
+column 05: arrival pick used in bulletin in format yyyy-mm-ddThh:mm:ss.sss
+column 06: measured backazimuth (from the data)
+column 07: measured slowness in seconds per degree - so divide by 111.12 for s/km
+column 08: Signal to Noise Ratio
+column 09: ISC event ID number
+column 10: ISC arrival ID number
+column 11: Station latitude
+column 12: Station longitude
+column 13: Estimated event latitude
+column 14: Estimated event longitude
+column 15: Station to event backazimuth calculated from columns 11, 12, 13, 14
+column 16: Event to station forward azimuth from the same calculation: Should be equal to column 3!
+column 17: Apparent velocity in km/s calculated from column 06
+column 18: Measured sx slowness estimated from columns 15 and 17
+column 19: Measured sy slowness estimated from columns 15 and 17
+column 20: Observed minus predicted backazimuth
+column 21: Theoretical sx based upon phase definition and estimated event location.
+column 22: Theoretical sy based upon phase definition and estimated event location.
+```
+
+
 These files can get very long if we use every single arrival, so we have a python script **bin_sxsy.py** that
 loops around all of the **_all_arrivals_with_AK135sxsy.txt** files and creates files such as **SPITS_binned_sxsy.txt**
 ```
